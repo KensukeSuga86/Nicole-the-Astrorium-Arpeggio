@@ -37,12 +37,20 @@ function notice(text){
  clearTimeout(toastTimer);el.textContent=text;el.classList.add("show");
  toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
 }
+// v1.1.5 案A: write only the text part so the inline SVG icons stay.
+function setLabel(el,text){
+ const lbl=el&&el.querySelector(".lbl,.txt");
+ if(lbl)lbl.textContent=text;else if(el)el.textContent=text;
+}
 function renderClock(){
- $("skyStatus").textContent=(s.location.name||"観測地点")+" · "+shortDate(s.time)+" · "+A.dir16(s.camera.az);
- $("play").textContent=s.running?"Ⅱ 停止":"▶ 再生";
+ const place=s.location.name||"観測地点",when=shortDate(s.time),dir=A.dir16(s.camera.az);
+ if($("statusPlace")){setLabel($("statusPlace"),place);setLabel($("statusTime"),when);setLabel($("statusDir"),dir);$("skyStatus").setAttribute("aria-label",place+" · "+when+" · "+dir)}
+ else $("skyStatus").textContent=place+" · "+when+" · "+dir;
+ if($("play").querySelector(".ic"))$("play").setAttribute("aria-label",s.running?"一時停止":"再生");
+ else $("play").textContent=s.running?"Ⅱ 停止":"▶ 再生";
  $("play").setAttribute("aria-pressed",String(s.running));
  $("projection").setAttribute("aria-pressed",String(s.projection==="allsky"));
- $("projection").textContent=s.projection==="allsky"?"通常":"全天";
+ setLabel($("projection"),s.projection==="allsky"?"通常":"全天");
  $("fov").value=String(Math.round(s.camera.fov));
  $("fovText").textContent="画角 "+Math.round(s.camera.fov)+"°";
  if(document.activeElement!==$("dateTime"))$("dateTime").value=localDate(s.time);
@@ -260,10 +268,16 @@ function syncConstellationControls(){
   const key=button.dataset.constToggle;
   const enabled=!!(id&&A.effectiveConst(s,id,key));
   button.setAttribute("aria-pressed",String(enabled));
-  button.textContent=constToggleLabels[key]+" "+(enabled?"OFF":"ON");
+  if(button.querySelector(".lbl")){
+   button.querySelector(".lbl").textContent=constToggleLabels[key];
+   let state=button.querySelector(".state");
+   if(!state){state=document.createElement("span");state.className="state";button.append(state)}
+   state.textContent=enabled?"表示中":"オフ";
+  }else button.textContent=constToggleLabels[key]+" "+(enabled?"OFF":"ON");
   button.setAttribute("aria-label",constToggleLabels[key]+"を"+(enabled?"非表示にする":"表示する"));
   button.disabled=!id;
  });
+ if($("guideCenterConstellation"))$("guideCenterConstellation").hidden=!isGuideConstellation;
  if(id){$("portraitConstellationSelect").value=id;$("exploreConstellationSelect").value=id;}
 }
 $("clearGuideConstellations").onclick=()=>{
@@ -285,6 +299,7 @@ function jumpToRelatedConstellation(){
  if(relatedConstellationId)selectTarget(relatedConstellationId,true);
 }
 $("objectConstellationJump").onclick=jumpToRelatedConstellation;
+if($("guideCenterConstellation"))$("guideCenterConstellation").onclick=()=>{if(activeConstellationId)selectTarget(activeConstellationId,true)};
 $("portraitConstellationJump").onclick=jumpToRelatedConstellation;
 function initConstellationPicker(){
  activeConstellationId=A.D.constellations.find(c=>c.id==="Ori")?.id||A.D.constellations[0]?.id||null;
@@ -329,7 +344,7 @@ function showCard(obj){
   const btn=$(id);btn.hidden=!relatedConstellationId;
   if(relatedConstellationId){
    const c=A.D.constellations.find(x=>x.id===relatedConstellationId);
-   btn.textContent=(c?.name||"所属する星座")+"の案内を見る";
+   setLabel(btn,(c?.name||"所属する星座")+"の案内を見る");
   }
  }
  syncConstellationControls();

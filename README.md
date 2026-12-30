@@ -1,4 +1,4 @@
-# Nicole the Astrorium Arpeggio v1.1.4
+# Nicole the Astrorium Arpeggio v1.1.5
 
 旧称：Nicole the Astrorium for Chrome。PC用のオフラインPresenter/ProjectorとiPad用の一画面モードを備えています。
 
@@ -19,6 +19,12 @@ iPad版では、星空を一本指でドラッグ、二本指でピンチズー�
 - **Windows**: `START-Windows.bat` をダブルクリック（または `index.html` をChromeで開く）
 - **Mac**: `START-Mac.command` をダブルクリック（初回は control+クリック →「開く」）。または `index.html` をChromeで開く
 - どちらも **Google Chrome** が対象。ZIPは展開してから使うこと。
+
+## v1.1.5 の変更点
+- **iPad版の画面を整理（案A「整えるコンソール」）**：配置はそのままで、状態表示をピル3つに、文字の記号を自作の線画アイコンに、6タブを同じ幅のバーに、案内タブを2列に、時間操作を金色の再生ボタンのあるカプセルにまとめた。タブ切り替えに短い動き（視差効果を減らす設定では止める）。詳しくは [IPAD-MODE.md](./IPAD-MODE.md)。
+- 案内タブに「この星座を空の中央へ」ボタンを追加。「案内表示を一括消去」は「表示した星座をすべて消す」に名前を変えた（働きは同じ）。
+- 表示上の版を v1.1.5 に、Service Worker のキャッシュ名を更新。PC版は版の表示以外変えていない。
+- 確認はMacのChrome（ヘッドレス）での画面サイズ別の表示のみ。**実機iPadは未確認**。
 
 ## v1.1.4 の変更点
 - **アイコンを新しくした**：Nicole the Astrorium のアプリ版（v2 系・青）や v1 系（緑）と見分けやすいよう、紫の空に、両端に恒星球のあるダンベル形の投影機を描いたアイコンにした（`icon-180.png`・`icon-192.png`・`icon-512.png`・`nicole2_icon.png`）。
