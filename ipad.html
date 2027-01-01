@@ -214,6 +214,11 @@ input[type=range]{accent-color:#e4c581;width:100%;min-height:32px}
   #portraitConsole .pPage.active{animation:none}
   #portraitConsole .pTab{transition:none}
 }
+/* v1.1.6：iPadのSafariは、ボタンを素早く続けて押すと「ダブルタップで拡大」になる（user-scalable=no は無視される）。
+   操作部分だけ拡大を止める。星空（#sky：touch-action:none）と高さ調整つまみの動きは変えない。 */
+header,#footer,#portraitConsole,#sheet,#objectCard,#notice,
+button,a,input,select,label,.pill{touch-action:manipulation}
+#consoleResize{touch-action:none}
 </style>
 </head>
 <body>

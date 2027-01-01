@@ -1,5 +1,5 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "name": "Nicole the Astrorium Arpeggio",
   "database": "0.4.0",
   "architecture": "scene-state-v2-shared-webgl-sky-v2",
@@ -27,6 +27,7 @@
     "ipadUserState": "localstorage-v1",
     "ipadConstellationGuides": "per-constellation-line-art-name-v1",
     "ipadPortraitLayout": "sky-2of3-console-1of3-v1",
-    "ipadConsoleStyle": "plan-a-tidy-console-v1"
+    "ipadConsoleStyle": "plan-a-tidy-console-v1",
+    "ipadNoDoubleTapZoom": "touch-action-manipulation-v1"
   }
 }

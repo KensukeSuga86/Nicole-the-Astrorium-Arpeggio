@@ -1,4 +1,4 @@
-# Nicole the Astrorium Arpeggio v1.1.5
+# Nicole the Astrorium Arpeggio v1.1.6
 
 旧称：Nicole the Astrorium for Chrome。PC用のオフラインPresenter/ProjectorとiPad用の一画面モードを備えています。
 
@@ -19,6 +19,11 @@ iPad版では、星空を一本指でドラッグ、二本指でピンチズー�
 - **Windows**: `START-Windows.bat` をダブルクリック（または `index.html` をChromeで開く）
 - **Mac**: `START-Mac.command` をダブルクリック（初回は control+クリック →「開く」）。または `index.html` をChromeで開く
 - どちらも **Google Chrome** が対象。ZIPは展開してから使うこと。
+
+## v1.1.6 の変更点
+- **iPad版**：「1h」などのボタンを続けて押すと画面が拡大されてしまう問題を修正（操作部分でダブルタップ拡大を止めた）。星空のピンチ拡大はこれまでどおり。
+- 表示上の版を v1.1.6 に、Service Worker のキャッシュ名を更新。PC版は版の表示以外変えていない。
+- **実機iPadでの確認はまだ**。
 
 ## v1.1.5 の変更点
 - **iPad版の画面を整理（案A「整えるコンソール」）**：配置はそのままで、状態表示をピル3つに、文字の記号を自作の線画アイコンに、6タブを同じ幅のバーに、案内タブを2列に、時間操作を金色の再生ボタンのあるカプセルにまとめた。タブ切り替えに短い動き（視差効果を減らす設定では止める）。詳しくは [IPAD-MODE.md](./IPAD-MODE.md)。
